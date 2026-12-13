@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <meta charset="UTF-8" />
     <title>WEBGIS GEOMATIKA</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
     <style>
       body {
         margin: 0;
@@ -19,7 +20,6 @@
     <div id="map"></div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-    <!-- [TITIK 1] Tambahkan Proj4js di sini untuk konversi UTM 48S -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.2/proj4.js"></script>
 
     <script>
@@ -39,127 +39,17 @@
         }
       );
 
-      // [TITIK 2] Simpan ke variabel layerControl agar overlay 9 layer bisa masuk ke kotak yang sama
-      var layerControl = L.control.layers({ "Google Satellite": ESRI, "OSM": osm }).addTo(map);
-
-      // Marker Titik
-      L.marker([-5.360374, 105.313601]).addTo(map);
-      L.marker([-5.361362, 105.313700]).addTo(map);
-      L.marker([-5.360976, 105.310394]).addTo(map);
-
-      var GKU2 = L.marker([-5.360245, 105.314034]).addTo(map);
-      GKU2.bindPopup("Gedung GKU 2").openPopup();
-
-      // Lingkaran (Bundaran)
-      var bundaran1 = L.circle([-5.363156, 105.312634], {
-        color: 'red',
-        fillColor: '#f03',
-        fillOpacity: 0.5,
-        radius: 20
-      }).addTo(map);
-
-      var bundaran2 = L.circle([-5.360813, 105.314847], {
-        color: 'green',
-        fillColor: '#00ff00',
-        fillOpacity: 0.5,
-        radius: 35
-      }).addTo(map);
-
-      var polygon = L.polygon([
-        [-5.359799, 105.315831],
-        [-5.359957, 105.315831],
-        [-5.359957, 105.315571],
-        [-5.360474, 105.315571],
-        [-5.360474, 105.315401],
-        [-5.359635, 105.315401],
-        [-5.359635, 105.315571],
-        [-5.359799, 105.315571]
-      ], {
-        color: 'blue',
-        fillColor: 'blue',
-        fillOpacity: 0.5
-      }).addTo(map);
-
-      // Jalan (Polyline)
-      var jalan = L.polyline([
-        [-5.361801, 105.31263],
-        [-5.361295, 105.31265],
-        [-5.360989, 105.31280],
-        [-5.360806, 105.31307],
-        [-5.360751, 105.31362],
-        [-5.360763, 105.31419]
-      ], {
-        color: '#800000',
-        weight: 4,
-        opacity: 0.9
-      }).addTo(map);
-      jalan.bindPopup("Ruas Jalan");
-
-      // Bangunan lama (Boleh dihapus/dikomentari jika tidak ingin bertumpuk dengan BANGUNAN.json)
-      var dataBangunan = {"type":"GeometryCollection", "geometries": [
-        {"type":"Polygon","coordinates":[[[105.31091270141022,-5.369494440961608],[105.31097642835961,-5.369423320211004],[105.3109064172723,-5.369360303437224],[105.31084269032006,-5.369431423276142],[105.31091270141022,-5.369494440961608]]]}
-        // ... (isi geometri dataBangunan lama kamu tetap aman jika dibiarkan)
-      ]};
-      L.geoJSON(dataBangunan, {
-        style: function () {
-          return {
-            color: '#e63946',
-            weight: 1.5,
-            fillColor: '#f4a261',
-            fillOpacity: 0.55
-          };
-        },
-        onEachFeature: function (feature, layer) {
-          layer.bindPopup("Bangunan ITERA");
-        }
-      }).addTo(map);
-
-      // ==========================================
-      // DATA GEOJSON 03_AREA (EPSG:3857)
-      // ==========================================
-      var dataAreaGeoJSON = {
-        "type": "FeatureCollection",
-        "name": "03_AREA",
-        "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::3857" } },
-        "features": [
-          { "type": "Feature", "properties": { "Name": "KATOLIK" }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 11724257.520386441932917, -597401.271429520100355 ], [ 11724261.885940175503492, -597410.531864706426859 ], [ 11724252.956480487571955, -597414.781504851728678 ], [ 11724248.500766754001379, -597405.481060657951593 ], [ 11724257.520386441932917, -597401.271429520100355 ] ] ] ] } },
-          { "type": "Feature", "properties": { "Name": "HINDU" }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 11724270.881791513413191, -597417.278753202400552 ], [ 11724281.59743794426322, -597419.66000796481967 ], [ 11724279.396722752600908, -597429.56322630494833 ], [ 11724268.681076321750879, -597427.181971542537212 ], [ 11724270.881791513413191, -597417.278753202400552 ] ] ] ] } },
-          { "type": "Feature", "properties": { "Name": "BUDHA" }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 11724300.912059906870127, -597410.531864706426859 ], [ 11724306.865196812897921, -597418.072504788637161 ], [ 11724298.90849183127284, -597424.354113981127739 ], [ 11724292.955354925245047, -597416.813473902642727 ], [ 11724300.912059906870127, -597410.531864706426859 ] ] ] ] } },
-          { "type": "Feature", "properties": { "Name": "KRISTEN" }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 11724306.865196812897921, -597390.158907294273376 ], [ 11724315.871007215231657, -597390.295358963310719 ], [ 11724315.738715287297964, -597399.02662642672658 ], [ 11724306.732904870063066, -597398.890174757689238 ], [ 11724306.865196812897921, -597390.158907294273376 ] ] ] ] } },
-          { "type": "Feature", "properties": { "Name": "ISLAM" }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 11724299.456048662346601, -597364.097396839410067 ], [ 11724307.791240330785513, -597370.579701472073793 ], [ 11724301.522630048976666, -597378.639332976192236 ], [ 11724293.188246380537748, -597372.157028343528509 ], [ 11724299.456048662346601, -597364.097396839410067 ] ] ] ] } },
-          { "type": "Feature", "properties": { "Name": "KONGHUCHU" }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 11724252.096337262541056, -597374.416167471557856 ], [ 11724261.621356312185526, -597379.046385072171688 ], [ 11724257.0178695730065, -597388.516414929181337 ], [ 11724247.49285052344203, -597383.886197336018085 ], [ 11724252.096337262541056, -597374.416167471557856 ] ] ] ] } },
-          { "type": "Feature", "properties": { "Name": "APA IBI" }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 11724277.628679994493723, -597380.766180176287889 ], [ 11724290.593289267271757, -597383.412018882016973 ], [ 11724296.017250439213037, -597395.186000682413578 ], [ 11724290.725581187754869, -597405.901647113263607 ], [ 11724278.554723527282476, -597408.547485738992691 ], [ 11724269.029704462736845, -597401.800597246736208 ], [ 11724268.897412542253733, -597388.174520326839209 ], [ 11724277.628679994493723, -597380.766180176287889 ] ] ] ] } }
-        ]
+      var baseMaps = {
+        "ESRI Satellite": ESRI,
+        "OpenStreetMap": osm
       };
 
-      L.geoJSON(dataAreaGeoJSON, {
-        coordsToLatLng: function (coords) {
-          var R = 6378137;
-          var lng = (coords[0] / R) * (180 / Math.PI);
-          var lat = (2 * Math.atan(Math.exp(coords[1] / R)) - Math.PI / 2) * (180 / Math.PI);
-          return L.latLng(lat, lng);
-        },
-        style: function (feature) {
-          return {
-            color: '#ff6600',
-            weight: 2,
-            fillColor: '#ffcc00',
-            fillOpacity: 0.6
-          };
-        },
-        onEachFeature: function (feature, layer) {
-          if (feature.properties && feature.properties.Name) {
-            layer.bindPopup("Area: <b>" + feature.properties.Name + "</b>");
-          }
-        }
-      }).addTo(map);
+      var overlayMaps = {};
+      var layerControl = L.control.layers(baseMaps, overlayMaps).addTo(map);
 
-      // ==========================================
-      // [TITIK 3] DIGITASI FULL ITERA (9 FILE GEOJSON UTM 48S)
-      // ==========================================
-      proj4.defs('EPSG:32748', '+proj=utm +zone=48 +south +datum=WGS84 +units=m +no_defs');
-
-      // Buat Panes untuk urutan tumpukan layer
+      // =====================================================
+      // 1. PANES (MAP MISC) - MENGATUR URUTAN TUMPUKAN LAYER
+      // =====================================================
       map.createPane('paneZona');
       map.getPane('paneZona').style.zIndex = 410;
 
@@ -169,47 +59,94 @@
       map.createPane('paneBangunan');
       map.getPane('paneBangunan').style.zIndex = 450;
 
-      function buatPopupDigitasi(feature, layer) {
+      map.createPane('paneGedungKuliah');
+      map.getPane('paneGedungKuliah').style.zIndex = 620;
+
+      // =====================================================
+      // 2. DATA TITIK GEDUNG KULIAH & FASILITAS ITERA (EXCEL)
+      // =====================================================
+      var daftarGedung = [
+        { nama: "GKU 1", kategori: "Gedung Kuliah Umum", koordinat: [-5.360954, 105.310477] },
+        { nama: "GKU 2", kategori: "Gedung Kuliah Umum", koordinat: [-5.360401, 105.313961] },
+        { nama: "Gedung B", kategori: "Gedung Perkuliahan", koordinat: [-5.357930, 105.315303] },
+        { nama: "Gedung D", kategori: "Gedung Perkuliahan", koordinat: [-5.358417, 105.313635] },
+        { nama: "Gedung E", kategori: "Gedung Perkuliahan", koordinat: [-5.360081, 105.315473] },
+        { nama: "Gedung F", kategori: "Gedung Perkuliahan", koordinat: [-5.361419, 105.313654] },
+        { nama: "Labtek 1", kategori: "Laboratorium Teknik", koordinat: [-5.360352, 105.310164] },
+        { nama: "Labtek 3", kategori: "Laboratorium Teknik", koordinat: [-5.360365, 105.309044] },
+        { nama: "Labtek 4", kategori: "Laboratorium Teknik", koordinat: [-5.361510, 105.317556] },
+        { nama: "Solar Power Generator - ITERA", kategori: "Fasilitas Energi", koordinat: [-5.360459, 105.311982] }
+      ];
+
+      var grupGedungKuliah = L.featureGroup().addTo(map);
+
+      daftarGedung.forEach(function (gedung) {
+        var markerGedung = L.marker(gedung.koordinat, {
+          pane: 'paneGedungKuliah',
+          title: gedung.nama
+        });
+
+        var isiPopup =
+          '<div style="font-size:12px;">' +
+            '<b>' + gedung.nama + '</b><br>' +
+            'Kategori: ' + gedung.kategori + '<br>' +
+            'Koordinat: ' + gedung.koordinat[0].toFixed(6) + ', ' + gedung.koordinat[1].toFixed(6) +
+          '</div>';
+
+        markerGedung.bindPopup(isiPopup).addTo(grupGedungKuliah);
+        gedung.marker = markerGedung;
+      });
+
+      layerControl.addOverlay(grupGedungKuliah, "Marker Gedung Kuliah (Excel)");
+
+      // =====================================================
+      // 3. DATA DIGITASI FULL ITERA (9 FILE GEOJSON)
+      // =====================================================
+      proj4.defs("EPSG:32748", "+proj=utm +zone=48 +south +datum=WGS84 +units=m +no_defs");
+
+      function tampilkanAtribut(feature, layer) {
         if (feature.properties) {
-          var html = '<div style="font-size:12px; max-height:180px; overflow-y:auto;">';
-          var adaIsi = false;
+          var popupText = '<div style="font-size:12px; max-height:180px; overflow-y:auto;">';
+          var adaData = false;
           for (var key in feature.properties) {
-            var nilai = feature.properties[key];
-            if (nilai !== null && nilai !== '' && nilai !== undefined) {
-              html += '<b>' + key + ':</b> ' + nilai + '<br>';
-              adaIsi = true;
+            var val = feature.properties[key];
+            if (val !== null && val !== '' && val !== undefined) {
+              popupText += '<b>' + key + ':</b> ' + val + '<br>';
+              adaData = true;
             }
           }
-          html += '</div>';
-          if (adaIsi) layer.bindPopup(html);
+          popupText += '</div>';
+          if (adaData) {
+            layer.bindPopup(popupText);
+          }
         }
       }
 
-      var layerDigitasiITERA = [
-        { nama: 'Vegetasi', file: 'VEGETASI.json', pane: 'paneZona', warna: '#2e7d32', fillOpacity: 0.45 },
-        { nama: 'Perkebunan', file: 'PERKEBUNAN.json', pane: 'paneZona', warna: '#689f38', fillOpacity: 0.45 },
-        { nama: 'Pekarangan', file: 'PEKARANGAN.json', pane: 'paneZona', warna: '#c0ca33', fillOpacity: 0.35 },
-        { nama: 'Perairan', file: 'PERAIRAN.json', pane: 'paneZona', warna: '#0288d1', fillOpacity: 0.65 },
-        { nama: 'Jalan (Area)', file: 'JalanAREA.json', pane: 'paneJalan', warna: '#616161', fillOpacity: 0.75 },
-        { nama: 'Jalan (Garis)', file: 'JalanLN.json', pane: 'paneJalan', warna: '#ffb300', weight: 2 },
-        { nama: 'Olahraga', file: 'Olaharaga.json', pane: 'paneBangunan', warna: '#00897b', fillOpacity: 0.65 },
-        { nama: 'Bangunan', file: 'BANGUNAN.json', pane: 'paneBangunan', warna: '#d84315', fillOpacity: 0.75 },
-        { nama: 'Pembangkit Listrik', file: 'Pembangkit_Listrik.json', pane: 'paneBangunan', warna: '#fbc02d', fillOpacity: 0.85 }
+      var dataDigitasi = [
+        { nama: "Vegetasi", file: "VEGETASI.json", pane: "paneZona", warna: "#2e7d32", fillOpacity: 0.45 },
+        { nama: "Perkebunan", file: "PERKEBUNAN.json", pane: "paneZona", warna: "#689f38", fillOpacity: 0.45 },
+        { nama: "Pekarangan", file: "PEKARANGAN.json", pane: "paneZona", warna: "#c0ca33", fillOpacity: 0.35 },
+        { nama: "Perairan", file: "PERAIRAN.json", pane: "paneZona", warna: "#0288d1", fillOpacity: 0.65 },
+        { nama: "Jalan (Area)", file: "JalanAREA.json", pane: "paneJalan", warna: "#616161", fillOpacity: 0.75 },
+        { nama: "Jalan (Garis)", file: "JalanLN.json", pane: "paneJalan", warna: "#ffb300", weight: 2 },
+        { nama: "Olahraga", file: "Olaharaga.json", pane: "paneBangunan", warna: "#00897b", fillOpacity: 0.65 },
+        { nama: "Bangunan", file: "BANGUNAN.json", pane: "paneBangunan", warna: "#d84315", fillOpacity: 0.75 },
+        { nama: "Pembangkit Listrik", file: "Pembangkit_Listrik.json", pane: "paneBangunan", warna: "#fbc02d", fillOpacity: 0.85 }
       ];
 
-      var grupDigitasiITERA = L.featureGroup().addTo(map);
+      var semuaLayerGeoJSON = [];
+      var batasDigitasi = L.featureGroup();
 
       Promise.all(
-        layerDigitasiITERA.map(function (item) {
+        dataDigitasi.map(function (item) {
           return fetch(item.file)
-            .then(function (res) { return res.json(); })
-            .then(function (dataUTM) {
-              var layer = L.geoJSON(dataUTM, {
+            .then(function (response) { return response.json(); })
+            .then(function (geojsonUTM) {
+              var layerGeoJSON = L.geoJSON(geojsonUTM, {
                 pane: item.pane,
-                // Konversi langsung UTM 48S -> LatLng saat layer digambar (lebih ringan untuk file besar)
                 coordsToLatLng: function (coords) {
-                  var ll = proj4('EPSG:32748', 'EPSG:4326', [coords[0], coords[1]]);
-                  return L.latLng(ll[1], ll[0]);
+                  var hasilKonversi = proj4("EPSG:32748", "EPSG:4326", [coords[0], coords[1]]);
+                  return L.latLng(hasilKonversi[1], hasilKonversi[0]);
                 },
                 style: {
                   color: item.warna,
@@ -217,21 +154,416 @@
                   fillColor: item.warna,
                   fillOpacity: item.fillOpacity || 0.5
                 },
-                onEachFeature: buatPopupDigitasi
+                onEachFeature: tampilkanAtribut
               }).addTo(map);
 
-              layer.addTo(grupDigitasiITERA);
-              layerControl.addOverlay(layer, item.nama);
+              semuaLayerGeoJSON.push(layerGeoJSON);
+              batasDigitasi.addLayer(layerGeoJSON);
+              layerControl.addOverlay(layerGeoJSON, item.nama);
             })
-            .catch(function (err) {
-              console.error('Gagal memuat ' + item.file + ':', err);
+            .catch(function (error) {
+              console.error("Gagal memuat file " + item.file + ":", error);
             });
         })
       ).then(function () {
-        if (grupDigitasiITERA.getBounds().isValid()) {
-          map.fitBounds(grupDigitasiITERA.getBounds());
+        if (batasDigitasi.getBounds().isValid()) {
+          map.fitBounds(batasDigitasi.getBounds());
         }
       });
+
+      // =====================================================
+      // 4. LEGENDA SINGKAT SESUAI WARNA & DATA GEOJSON
+      // =====================================================
+      var legenda = L.control({ position: 'bottomright' });
+
+      legenda.onAdd = function () {
+        var div = L.DomUtil.create('div', 'legenda-box');
+        L.DomEvent.disableClickPropagation(div);
+        L.DomEvent.disableScrollPropagation(div);
+
+        var daftarSimbol = [
+          { label: 'Gedung Kuliah (Titik)', tipe: 'titik' },
+          { label: 'Bangunan', tipe: 'poligon', warna: '#d84315' },
+          { label: 'Pembangkit Listrik', tipe: 'poligon', warna: '#fbc02d' },
+          { label: 'Olahraga', tipe: 'poligon', warna: '#00897b' },
+          { label: 'Jalan (Area)', tipe: 'poligon', warna: '#616161' },
+          { label: 'Jalan (Garis)', tipe: 'garis', warna: '#ffb300' },
+          { label: 'Perairan', tipe: 'poligon', warna: '#0288d1' },
+          { label: 'Vegetasi', tipe: 'poligon', warna: '#2e7d32' },
+          { label: 'Perkebunan', tipe: 'poligon', warna: '#689f38' },
+          { label: 'Pekarangan', tipe: 'poligon', warna: '#c0ca33' }
+        ];
+
+        var html =
+          '<div class="legenda-header" id="legendaHeader">' +
+            '<span>Legenda</span>' +
+            '<button type="button" class="btn-toggle-legenda" id="btnToggleLegenda" title="Lipat/Buka Legenda">&minus;</button>' +
+          '</div>' +
+          '<div id="isiLegenda">';
+
+        daftarSimbol.forEach(function (item) {
+          if (item.tipe === 'titik') {
+            html +=
+              '<div class="item-legenda">' +
+                '<div class="simbol-titik"><span></span></div>' +
+                '<span>' + item.label + '</span>' +
+              '</div>';
+          } else if (item.tipe === 'garis') {
+            html +=
+              '<div class="item-legenda">' +
+                '<div class="simbol-garis" style="background:' + item.warna + ';"></div>' +
+                '<span>' + item.label + '</span>' +
+              '</div>';
+          } else {
+            html +=
+              '<div class="item-legenda">' +
+                '<div class="simbol-poligon" style="background:' + item.warna + '; border: 1.5px solid ' + item.warna + ';"></div>' +
+                '<span>' + item.label + '</span>' +
+              '</div>';
+          }
+        });
+
+        html += '</div>';
+        div.innerHTML = html;
+
+        setTimeout(function () {
+          var btn = document.getElementById('btnToggleLegenda');
+          var isi = document.getElementById('isiLegenda');
+          var header = document.getElementById('legendaHeader');
+          if (btn && isi && header) {
+            btn.addEventListener('click', function () {
+              if (isi.style.display === 'none') {
+                isi.style.display = 'block';
+                header.classList.remove('terlipat');
+                btn.innerHTML = '&minus;';
+              } else {
+                isi.style.display = 'none';
+                header.classList.add('terlipat');
+                btn.textContent = '+';
+              }
+            });
+          }
+        }, 0);
+
+        return div;
+      };
+
+      legenda.addTo(map);
+
+      // =====================================================
+      // 5. KONTROL TUGAS: OTHER METHODS (10), PROPERTIES (11), PANES (12)
+      // =====================================================
+      document.addEventListener('DOMContentLoaded', function () {
+        var panelEl = document.getElementById('panelTugas');
+        L.DomEvent.disableClickPropagation(panelEl);
+        L.DomEvent.disableScrollPropagation(panelEl);
+
+        var selectGedung = document.getElementById('pilihGedung');
+        daftarGedung.forEach(function (gedung, index) {
+          var option = document.createElement('option');
+          option.value = index;
+          option.textContent = gedung.nama;
+          selectGedung.appendChild(option);
+        });
+
+        // 10. Other methods (Map Methods)
+        document.getElementById('btnPopupGedung').addEventListener('click', function () {
+          var terpilih = daftarGedung[selectGedung.value];
+          if (terpilih && terpilih.marker) {
+            if (!map.hasLayer(grupGedungKuliah)) {
+              map.addLayer(grupGedungKuliah);
+            }
+            map.flyTo(terpilih.koordinat, 18, { duration: 1.2 });
+            terpilih.marker.openPopup();
+          }
+        });
+
+        document.getElementById('btnTutupPopup').addEventListener('click', function () {
+          map.closePopup();
+        });
+
+        document.getElementById('btnZoomFull').addEventListener('click', function () {
+          if (batasDigitasi.getBounds().isValid()) {
+            map.fitBounds(batasDigitasi.getBounds());
+          }
+        });
+
+        document.getElementById('btnToggleDigitasi').addEventListener('click', function () {
+          var adaDigitasiAktif = semuaLayerGeoJSON.some(function (lyr) {
+            return map.hasLayer(lyr);
+          });
+          semuaLayerGeoJSON.forEach(function (lyr) {
+            if (adaDigitasiAktif) {
+              if (map.hasLayer(lyr)) map.removeLayer(lyr);
+            } else {
+              if (!map.hasLayer(lyr)) map.addLayer(lyr);
+            }
+          });
+        });
+
+        document.getElementById('btnToggleGedung').addEventListener('click', function () {
+          if (map.hasLayer(grupGedungKuliah)) {
+            map.removeLayer(grupGedungKuliah);
+          } else {
+            map.addLayer(grupGedungKuliah);
+          }
+        });
+
+        document.getElementById('btnResetView').addEventListener('click', function () {
+          map.setView([-5.360374, 105.313601], 17);
+        });
+
+        // 11. Properties (Map Misc)
+        function aturPropertiPeta(idCheckbox, handler) {
+          document.getElementById(idCheckbox).addEventListener('change', function (e) {
+            if (e.target.checked) {
+              handler.enable();
+            } else {
+              handler.disable();
+            }
+          });
+        }
+
+        aturPropertiPeta('propDragging', map.dragging);
+        aturPropertiPeta('propScroll', map.scrollWheelZoom);
+        aturPropertiPeta('propDblClick', map.doubleClickZoom);
+        aturPropertiPeta('propBoxZoom', map.boxZoom);
+        aturPropertiPeta('propKeyboard', map.keyboard);
+
+        // 12. Panes (Map Misc) - Uji tukar urutan zIndex secara visual
+        var zonaDiAtas = false;
+        document.getElementById('btnTukarPane').addEventListener('click', function () {
+          zonaDiAtas = !zonaDiAtas;
+          var teksZIndexZona = document.getElementById('zIndexZonaText');
+          if (zonaDiAtas) {
+            map.getPane('paneZona').style.zIndex = 500;
+            teksZIndexZona.textContent = '500 (Di Atas Bangunan)';
+            this.textContent = 'Kembalikan Urutan Normal';
+          } else {
+            map.getPane('paneZona').style.zIndex = 410;
+            teksZIndexZona.textContent = '410';
+            this.textContent = 'Uji Panes: Angkat Zona ke Atas';
+          }
+        });
+      });
     </script>
+
+    <!-- Panel Kontrol & Tampilan Legenda -->
+    <style>
+      .panel-tugas {
+        position: absolute;
+        bottom: 20px;
+        left: 12px;
+        z-index: 1000;
+        width: 280px;
+        background: rgba(20, 20, 22, 0.92);
+        color: #f4f4f5;
+        border: 1px solid #3f3f46;
+        border-radius: 8px;
+        padding: 12px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 12px;
+      }
+      .panel-tugas h4 {
+        margin: 0 0 8px 0;
+        font-size: 12.5px;
+        letter-spacing: 0.3px;
+        color: #ffffff;
+        border-bottom: 1px solid #3f3f46;
+        padding-bottom: 6px;
+        line-height: 1.35;
+      }
+      .grup-kontrol {
+        margin-bottom: 10px;
+      }
+      .grup-kontrol:last-child {
+        margin-bottom: 0;
+      }
+      .label-seksi {
+        display: block;
+        font-weight: 600;
+        color: #a1a1aa;
+        margin-bottom: 5px;
+        font-size: 11px;
+        text-transform: uppercase;
+      }
+      .baris-flex {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 5px;
+      }
+      .panel-tugas select,
+      .panel-tugas button {
+        background: #27272a;
+        color: #f4f4f5;
+        border: 1px solid #52525b;
+        border-radius: 5px;
+        padding: 5px 8px;
+        font-size: 11.5px;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .panel-tugas select {
+        flex: 1;
+      }
+      .panel-tugas button:hover {
+        background: #3f3f46;
+      }
+      .btn-penuh {
+        width: 100%;
+        margin-bottom: 4px;
+        text-align: center;
+      }
+      .daftar-properti label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 4px;
+        cursor: pointer;
+        color: #e4e4e7;
+      }
+      .info-pane {
+        background: #27272a;
+        border: 1px solid #3f3f46;
+        border-radius: 5px;
+        padding: 6px 8px;
+        font-size: 11px;
+        color: #d4d4d8;
+        line-height: 1.45;
+        margin-bottom: 5px;
+      }
+      .legenda-box {
+        background: rgba(20, 20, 22, 0.92);
+        color: #f4f4f5;
+        border: 1px solid #3f3f46;
+        border-radius: 8px;
+        padding: 10px 12px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 11.5px;
+        min-width: 175px;
+        margin-bottom: 18px !important;
+        margin-right: 12px !important;
+      }
+      .legenda-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #3f3f46;
+        padding-bottom: 5px;
+        margin-bottom: 7px;
+        font-weight: 600;
+        font-size: 12px;
+        color: #ffffff;
+      }
+      .legenda-header.terlipat {
+        border-bottom: none;
+        padding-bottom: 0;
+        margin-bottom: 0;
+      }
+      .btn-toggle-legenda {
+        background: #27272a;
+        color: #e4e4e7;
+        border: 1px solid #52525b;
+        border-radius: 4px;
+        width: 20px;
+        height: 20px;
+        line-height: 16px;
+        text-align: center;
+        padding: 0;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      .btn-toggle-legenda:hover {
+        background: #3f3f46;
+      }
+      .item-legenda {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 5px;
+        color: #e4e4e7;
+      }
+      .item-legenda:last-child {
+        margin-bottom: 0;
+      }
+      .simbol-poligon {
+        width: 14px;
+        height: 14px;
+        border-radius: 3px;
+        flex-shrink: 0;
+        box-sizing: border-box;
+      }
+      .simbol-garis {
+        width: 14px;
+        height: 3px;
+        border-radius: 2px;
+        flex-shrink: 0;
+      }
+      .simbol-titik {
+        width: 14px;
+        height: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .simbol-titik span {
+        width: 10px;
+        height: 10px;
+        background: #2a81cb;
+        border: 2px solid #ffffff;
+        border-radius: 50%;
+        display: inline-block;
+        box-sizing: border-box;
+      }
+    </style>
+
+    <div class="panel-tugas" id="panelTugas">
+      <h4>WebGIS by : Dzakwan Fikri Habibie_123230012</h4>
+
+      <!-- 10. OTHER METHODS (MAP METHODS) -->
+      <div class="grup-kontrol">
+        <span class="label-seksi">10. Other Methods (Map Methods)</span>
+        <div class="baris-flex">
+          <select id="pilihGedung"></select>
+          <button type="button" id="btnPopupGedung">Popup Gedung Kuliah</button>
+        </div>
+        <div class="baris-flex">
+          <button type="button" id="btnTutupPopup" style="flex:1;">Tutup Popup</button>
+          <button type="button" id="btnZoomFull" style="flex:1;">Fit Bounds ITERA</button>
+        </div>
+        <div class="baris-flex">
+          <button type="button" id="btnToggleDigitasi" style="flex:1;">Toggle Digitasi</button>
+          <button type="button" id="btnToggleGedung" style="flex:1;">Toggle Marker</button>
+        </div>
+        <button type="button" id="btnResetView" class="btn-penuh">Reset View Pusat Kampus</button>
+      </div>
+
+      <!-- 11. PROPERTIES (MAP MISC) -->
+      <div class="grup-kontrol">
+        <span class="label-seksi">11. Properties (Map Misc)</span>
+        <div class="daftar-properti">
+          <label><input type="checkbox" id="propDragging" checked /> map.dragging (Geser Peta)</label>
+          <label><input type="checkbox" id="propScroll" checked /> map.scrollWheelZoom</label>
+          <label><input type="checkbox" id="propDblClick" checked /> map.doubleClickZoom</label>
+          <label><input type="checkbox" id="propBoxZoom" checked /> map.boxZoom (Shift + Drag)</label>
+          <label><input type="checkbox" id="propKeyboard" checked /> map.keyboard (Panah / +/-)</label>
+        </div>
+      </div>
+
+      <!-- 12. PANES (MAP MISC) -->
+      <div class="grup-kontrol">
+        <span class="label-seksi">12. Panes (Urutan Z-Index)</span>
+        <div class="info-pane">
+          &bull; <b>paneGedungKuliah</b>: zIndex 620<br />
+          &bull; <b>paneBangunan</b>: zIndex 450<br />
+          &bull; <b>paneJalan</b>: zIndex 430<br />
+          &bull; <b>paneZona</b>: zIndex <span id="zIndexZonaText">410</span>
+        </div>
+        <button type="button" id="btnTukarPane" class="btn-penuh">Uji Panes: Angkat Zona ke Atas</button>
+      </div>
+    </div>
   </body>
 </html>
