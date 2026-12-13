@@ -22,8 +22,7 @@
     <script>
       var map = L.map('map').setView([-5.360374, 105.313601], 17);
 
-     // Ubah "var ESRI" menjadi "var googleSat"
-var googleSat = L.tileLayer(
+var ESRI = L.tileLayer(
   'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
     attribution: 'Tiles &copy; Google',
     maxZoom: 20
@@ -39,7 +38,7 @@ var osm = L.tileLayer(
 );
 
 // Baru panggil keduanya di sini
-L.control.layers({ "Google Satellite": googleSat, "OSM": osm }).addTo(map);
+L.control.layers({ "Google Satellite": ESRI, "OSM": osm }).addTo(map);
         
 
       // Marker Titik
@@ -65,7 +64,6 @@ L.control.layers({ "Google Satellite": googleSat, "OSM": osm }).addTo(map);
         radius: 35
       }).addTo(map);
 
-      // Poligon Lama
       var polygon = L.polygon([
         [-5.359799, 105.315831],
         [-5.359957, 105.315831],
