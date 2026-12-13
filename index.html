@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>WEBGIS GEOMATIKA</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      #map {
+        width: 100%;
+        height: 100vh;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script>
+      var map = L.map('map').setView([-5.360374, 105.313601], 17);
+
+     // Ubah "var ESRI" menjadi "var googleSat"
+var googleSat = L.tileLayer(
+  'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+    attribution: 'Tiles &copy; Google',
+    maxZoom: 20
+  }
+).addTo(map);
+
+// Tambahkan definisi "var osm" ini
+var osm = L.tileLayer(
+  'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
+    maxZoom: 19
+  }
+);
+
+// Baru panggil keduanya di sini
+L.control.layers({ "Google Satellite": googleSat, "OSM": osm }).addTo(map);
+        
+
+      // Marker Titik
+      L.marker([-5.360374, 105.313601]).addTo(map);
+      L.marker([-5.361362, 105.313700]).addTo(map);
+      L.marker([-5.360976, 105.310394]).addTo(map);
+
+      var GKU2 = L.marker([-5.360245, 105.314034]).addTo(map);
+      GKU2.bindPopup("Gedung GKU 2").openPopup();
+
+      // Lingkaran (Bundaran)
+      var bundaran1 = L.circle([-5.363156, 105.312634], {
+        color: 'red',
+        fillColor: '#f03',
+        fillOpacity: 0.5,
+        radius: 20
+      }).addTo(map);
+
+      var bundaran2 = L.circle([-5.360813, 105.314847], {
+        color: 'green',
+        fillColor: '#00ff00',
+        fillOpacity: 0.5,
+        radius: 35
+      }).addTo(map);
+
+      // Poligon Lama
+      var polygon = L.polygon([
+        [-5.359799, 105.315831],
+        [-5.359957, 105.315831],
+        [-5.359957, 105.315571],
+        [-5.360474, 105.315571],
+        [-5.360474, 105.315401],
+        [-5.359635, 105.315401],
+        [-5.359635, 105.315571],
+        [-5.359799, 105.315571]
+      ], {
+        color: 'blue',
+        fillColor: 'blue',
+        fillOpacity: 0.5
+      }).addTo(map);
+
+      // Jalan (Polyline)
+      var jalan = L.polyline([
+        [-5.361801, 105.31263],
+        [-5.361295, 105.31265],
+        [-5.360989, 105.31280],
+        [-5.360806, 105.31307],
+        [-5.360751, 105.31362],
+        [-5.360763, 105.31419]
+      ], {
+        color: '#800000',
+        weight: 4,
+        opacity: 0.9
+      }).addTo(map);
+      jalan.bindPopup("Ruas Jalan");
+
+      // Bangunan (Ditutup dengan benar sebelum GeoJSON)
+      var bangunan = L.polygon([
+        [-5.361325, 105.31326],
+        [-5.361333, 105.31408],
+        [-5.361504, 105.31408],
+        [-5.361496, 105.31327]
+      ], {
+        color: '#666600',
+        weight: 2,
+        fillColor: '#ffff99',
+        fillOpacity: 0.7
+      }).addTo(map);
+      bangunan.bindPopup("Bangunan");
+
+      // ==========================================
+      // DATA GEOJSON 03_AREA (EPSG:3857)
+      // ==========================================
+      var dataAreaGeoJSON = {
+        "type": "FeatureCollection",
+        "name": "03_AREA",
+        "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::3857" } },
+        "features": [
+          { "type": "Feature", "properties": { "Name": "KATOLIK" }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 11724257.520386441932917, -597401.271429520100355 ], [ 11724261.885940175503492, -597410.531864706426859 ], [ 11724252.956480487571955, -597414.781504851728678 ], [ 11724248.500766754001379, -597405.481060657951593 ], [ 11724257.520386441932917, -597401.271429520100355 ] ] ] ] } },
+          { "type": "Feature", "properties": { "Name": "HINDU" }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 11724270.881791513413191, -597417.278753202400552 ], [ 11724281.59743794426322, -597419.66000796481967 ], [ 11724279.396722752600908, -597429.56322630494833 ], [ 11724268.681076321750879, -597427.181971542537212 ], [ 11724270.881791513413191, -597417.278753202400552 ] ] ] ] } },
+          { "type": "Feature", "properties": { "Name": "BUDHA" }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 11724300.912059906870127, -597410.531864706426859 ], [ 11724306.865196812897921, -597418.072504788637161 ], [ 11724298.90849183127284, -597424.354113981127739 ], [ 11724292.955354925245047, -597416.813473902642727 ], [ 11724300.912059906870127, -597410.531864706426859 ] ] ] ] } },
+          { "type": "Feature", "properties": { "Name": "KRISTEN" }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 11724306.865196812897921, -597390.158907294273376 ], [ 11724315.871007215231657, -597390.295358963310719 ], [ 11724315.738715287297964, -597399.02662642672658 ], [ 11724306.732904870063066, -597398.890174757689238 ], [ 11724306.865196812897921, -597390.158907294273376 ] ] ] ] } },
+          { "type": "Feature", "properties": { "Name": "ISLAM" }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 11724299.456048662346601, -597364.097396839410067 ], [ 11724307.791240330785513, -597370.579701472073793 ], [ 11724301.522630048976666, -597378.639332976192236 ], [ 11724293.188246380537748, -597372.157028343528509 ], [ 11724299.456048662346601, -597364.097396839410067 ] ] ] ] } },
+          { "type": "Feature", "properties": { "Name": "KONGHUCHU" }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 11724252.096337262541056, -597374.416167471557856 ], [ 11724261.621356312185526, -597379.046385072171688 ], [ 11724257.0178695730065, -597388.516414929181337 ], [ 11724247.49285052344203, -597383.886197336018085 ], [ 11724252.096337262541056, -597374.416167471557856 ] ] ] ] } },
+          { "type": "Feature", "properties": { "Name": "APA IBI" }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 11724277.628679994493723, -597380.766180176287889 ], [ 11724290.593289267271757, -597383.412018882016973 ], [ 11724296.017250439213037, -597395.186000682413578 ], [ 11724290.725581187754869, -597405.901647113263607 ], [ 11724278.554723527282476, -597408.547485738992691 ], [ 11724269.029704462736845, -597401.800597246736208 ], [ 11724268.897412542253733, -597388.174520326839209 ], [ 11724277.628679994493723, -597380.766180176287889 ] ] ] ] } }
+        ]
+      };
+
+      // Konversi otomatis koordinat EPSG:3857 (meter) ke LatLng (derajat) & tampilkan ke peta
+      L.geoJSON(dataAreaGeoJSON, {
+        coordsToLatLng: function (coords) {
+          var R = 6378137;
+          var lng = (coords[0] / R) * (180 / Math.PI);
+          var lat = (2 * Math.atan(Math.exp(coords[1] / R)) - Math.PI / 2) * (180 / Math.PI);
+          return L.latLng(lat, lng);
+        },
+        style: function (feature) {
+          return {
+            color: '#ff6600',
+            weight: 2,
+            fillColor: '#ffcc00',
+            fillOpacity: 0.6
+          };
+        },
+        onEachFeature: function (feature, layer) {
+          if (feature.properties && feature.properties.Name) {
+            layer.bindPopup("Area: <b>" + feature.properties.Name + "</b>");
+          }
+        }
+      }).addTo(map);
+    </script>
+  </body>
+</html>
